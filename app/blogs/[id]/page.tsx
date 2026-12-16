@@ -4,7 +4,11 @@ import { Suspense } from 'react'
 import { likeBlog } from '../../actions/blogs'
 import { getBlogById } from '../../services/blogs'
 
-export default function BlogPage({ params }) {
+type BlogDetailProps = {
+  params: Promise<{ id: string }>
+}
+
+export default function BlogPage({ params }: BlogDetailProps) {
   return (
     <main className='blog-detail'>
       <Link className='blog-detail-back' href='/blogs'>
@@ -17,14 +21,14 @@ export default function BlogPage({ params }) {
   )
 }
 
-async function BlogDetails({ params }) {
+async function BlogDetails({ params }: BlogDetailProps) {
   const { id } = await params
 
   if (!/^[1-9]\d*$/.test(id)) {
     notFound()
   }
 
-  const blog = getBlogById(Number(id))
+  const blog = await getBlogById(Number(id))
   if (!blog) {
     notFound()
   }

@@ -2,9 +2,9 @@ import { createBlog } from '../../actions/blogs'
 
 const NewBlog = () => {
   return (
-    <div>
-      <h2>Create a new blog</h2>
-      <form action={createBlog}>
+    <main className='blog-create'>
+      <h1>Create a new blog</h1>
+      <form className='blog-form' action={createBlog}>
         <div>
           <label>
             Title
@@ -25,7 +25,7 @@ const NewBlog = () => {
         </div>
         <button type='submit'>Create</button>
       </form>
-    </div>
+    </main>
   )
 }
 

@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { notFound, redirect } from 'next/navigation'
 import { addBlog, incrementBlogLikes } from '../services/blogs'
 
-export async function createBlog(formData) {
+export async function createBlog(formData: FormData) {
   const title = formData.get('title')
   const author = formData.get('author')
   const url = formData.get('url')
@@ -22,14 +22,14 @@ export async function createBlog(formData) {
     }
   }
 
-  addBlog(title.trim(), author.trim(), blogUrl)
+  await addBlog(title.trim(), author.trim(), blogUrl)
   revalidatePath('/blogs')
   redirect('/blogs')
 }
 
-export async function likeBlog(formData) {
+export async function likeBlog(formData: FormData) {
   const id = formData.get('id')
-  if (typeof id !== 'string' || !/^[1-9]\d*$/.test(id) || !incrementBlogLikes(Number(id))) {
+  if (typeof id !== 'string' || !/^[1-9]\d*$/.test(id) || !(await incrementBlogLikes(Number(id)))) {
     notFound()
   }
 
