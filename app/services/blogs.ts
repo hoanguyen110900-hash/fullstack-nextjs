@@ -1,13 +1,16 @@
 import { eq, sql } from 'drizzle-orm'
 import { db } from '../../db'
-import { blogs } from '../../db/schema'
+import { blogs, users } from '../../db/schema'
 
 export async function getBlogs() {
   return db.select().from(blogs).orderBy(blogs.id)
 }
 
-export async function addBlog(title: string, author: string, url: string) {
-  await db.insert(blogs).values({ title, author, url })
+export async function addBlog(title: string, author: string, url: string, userId: number) {
+  const [user] = await db.select({ id: users.id }).from(users).where(eq(users.id, userId)).limit(1)
+  if (!user) throw new Error('Select an existing user.')
+
+  await db.insert(blogs).values({ title, author, url, userId })
 }
 
 export async function getBlogById(id: number) {

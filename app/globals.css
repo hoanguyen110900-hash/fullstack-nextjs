@@ -135,7 +135,8 @@ label {
   font-weight: 600;
 }
 
-input:not([type='hidden']) {
+input:not([type='hidden']),
+select {
   width: 100%;
   min-height: 2.75rem;
   padding: 0.55rem 0.75rem;
@@ -150,6 +151,12 @@ input:not([type='hidden']) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: 1rem;
+}
+
+.user-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .blog,

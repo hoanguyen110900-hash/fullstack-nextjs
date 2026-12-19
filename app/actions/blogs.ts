@@ -8,6 +8,7 @@ export async function createBlog(formData: FormData) {
   const title = formData.get('title')
   const author = formData.get('author')
   const url = formData.get('url')
+  const userId = formData.get('userId')
 
   if (typeof title !== 'string' || !title.trim() ||
       typeof author !== 'string' || !author.trim() || typeof url !== 'string') {
@@ -22,7 +23,11 @@ export async function createBlog(formData: FormData) {
     }
   }
 
-  await addBlog(title.trim(), author.trim(), blogUrl)
+  if (typeof userId !== 'string' || !/^[1-9]\d*$/.test(userId) || Number(userId) > 2_147_483_647) {
+    throw new Error('Select an existing user.')
+  }
+
+  await addBlog(title.trim(), author.trim(), blogUrl, Number(userId))
   revalidatePath('/blogs')
   redirect('/blogs')
 }
