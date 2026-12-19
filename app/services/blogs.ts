@@ -1,16 +1,32 @@
 import { eq, sql } from 'drizzle-orm'
 import { db } from '../../db'
-import { blogs, users } from '../../db/schema'
+import { blogs } from '../../db/schema'
+import { getCurrentUser } from './sessions'
 
 export async function getBlogs() {
   return db.select().from(blogs).orderBy(blogs.id)
 }
 
-export async function addBlog(title: string, author: string, url: string, userId: number) {
-  const [user] = await db.select({ id: users.id }).from(users).where(eq(users.id, userId)).limit(1)
-  if (!user) throw new Error('Select an existing user.')
+export async function addBlog(title: string, author: string, url: string) {
+  const user = await getCurrentUser()
+  if (!user) {
+    return { error: 'Please log in again to create a blog.' }
+  }
 
-  await db.insert(blogs).values({ title, author, url, userId })
+  title = title.trim()
+  author = author.trim()
+  url = url.trim()
+  if (title.length < 5) {
+    return { error: 'Title must be at least 5 characters long.' }
+  }
+  if (author.length < 5) {
+    return { error: 'Author must be at least 5 characters long.' }
+  }
+  if (!/^https?:\/\/[^\s/\?#]/i.test(url) || !URL.canParse(url)) {
+    return { error: 'Enter a valid URL starting with http:// or https://.' }
+  }
+
+  await db.insert(blogs).values({ title, author, url, userId: user.id })
 }
 
 export async function getBlogById(id: number) {

@@ -11,7 +11,6 @@ export default function BlogsPage({ searchParams }: BlogSearchProps) {
     <main>
       <header className='page-heading'>
         <h1>Blogs</h1>
-        <Link className='button' href='/blogs/new'>Create a blog</Link>
       </header>
 
       <Suspense fallback={<p>Loading blogs…</p>}>
@@ -40,7 +39,11 @@ async function BlogList({ searchParams }: BlogSearchProps) {
       </form>
 
       {blogs.length === 0 && (
-        <p>{query ? 'No blogs match your search.' : 'No blogs have been created yet.'}</p>
+        <p>
+          {query
+            ? 'No blogs match your search.'
+            : 'No blogs have been created yet.'}
+        </p>
       )}
 
       <div className='blog-grid'>

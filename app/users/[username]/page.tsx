@@ -10,9 +10,6 @@ type UserPageProps = {
 export default function UserPage({ params }: UserPageProps) {
   return (
     <main>
-      <Link className='blog-detail-back' href='/users'>
-        Back to users
-      </Link>
       <Suspense fallback={<p>Loading user…</p>}>
         <UserDetails params={params} />
       </Suspense>
