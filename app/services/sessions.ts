@@ -10,6 +10,7 @@ export const getCurrentUser = async () => {
   }
 
   return db.query.users.findFirst({
+    columns: { id: true, name: true, username: true, token: true },
     where: eq(users.username, session.user.email),
   })
 }

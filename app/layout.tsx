@@ -1,6 +1,8 @@
 import './globals.css'
 import AuthSessionProvider from './components/SessionProvider'
 import Navbar from './components/Navbar'
+import { NotificationProvider } from './components/NotificationContext'
+import Notification from './components/Notification'
 
 export default function RootLayout({
   children,
@@ -9,11 +11,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang='en'>
-      <body>
+      <body className='bg-paper font-sans leading-[1.6] text-ink'>
         <AuthSessionProvider>
-          <Navbar />
+          <NotificationProvider>
+            <Navbar />
+            <Notification />
+            {children}
+          </NotificationProvider>
         </AuthSessionProvider>
-        {children}
       </body>
     </html>
   )

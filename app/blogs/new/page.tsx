@@ -5,7 +5,7 @@ import { getCurrentUser } from '../../services/sessions'
 
 const NewBlog = () => {
   return (
-    <main className='form-page'>
+    <main className='max-w-[50rem]'>
       <h1>Create a new blog</h1>
       <Suspense fallback={<p>Loading…</p>}>
         <AuthenticatedForm />

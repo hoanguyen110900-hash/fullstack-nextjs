@@ -1,3 +1,4 @@
+import Card from '@/app/components/Card'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
@@ -26,24 +27,24 @@ async function UserDetails({ params }: UserPageProps) {
 
   return (
     <>
-      <header className='page-heading'>
+      <header className='mb-6'>
         <div>
           <h1>{user.name}</h1>
           <p>@{user.username}</p>
         </div>
       </header>
-      <h2>Blogs</h2>
+      <h2 className='mb-3'>Blogs</h2>
       {blogs.length === 0 ? (
         <p>This user has no blogs yet.</p>
       ) : (
-        <ul className='blog-grid user-list'>
+        <ul className='card-grid'>
           {blogs.map((blog) => (
-            <li key={blog.id} className='blog'>
+            <Card as='li' key={blog.id}>
               <h2>
                 <Link href={`/blogs/${blog.id}`}>{blog.title}</Link>
               </h2>
               <p>Likes: {blog.likes}</p>
-            </li>
+            </Card>
           ))}
         </ul>
       )}

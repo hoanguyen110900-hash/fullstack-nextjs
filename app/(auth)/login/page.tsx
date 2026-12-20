@@ -1,5 +1,6 @@
 'use client'
 
+import { FormCard, FormError, SubmitButton } from '@/app/components/Form'
 import { signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -27,10 +28,10 @@ export default function LoginPage() {
   }
 
   return (
-    <main className='form-page'>
+    <main className='max-w-[50rem]'>
       <h1>Login</h1>
-      {error && <p className='form-error' role='alert'>{error}</p>}
-      <form className='form-card' onSubmit={handleSubmit}>
+      <FormError message={error} />
+      <FormCard onSubmit={handleSubmit}>
         <div>
           <label>
             Username
@@ -43,8 +44,8 @@ export default function LoginPage() {
             <input type='password' name='password' required />
           </label>
         </div>
-        <button type='submit'>Login</button>
-      </form>
+        <SubmitButton>Login</SubmitButton>
+      </FormCard>
     </main>
   )
 }

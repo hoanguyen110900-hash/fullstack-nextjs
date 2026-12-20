@@ -29,6 +29,20 @@
       "when": 1797680495541,
       "tag": "0003_sour_liz_osborn",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797735117501,
+      "tag": "0004_add_user_token",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797735991726,
+      "tag": "0005_reading_list",
+      "breakpoints": true
     }
   ]
 }

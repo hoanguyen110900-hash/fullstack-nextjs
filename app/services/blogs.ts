@@ -1,6 +1,6 @@
 import { eq, sql } from 'drizzle-orm'
 import { db } from '../../db'
-import { blogs } from '../../db/schema'
+import { blogs, readingList } from '../../db/schema'
 import { getCurrentUser } from './sessions'
 
 export async function getBlogs() {
@@ -26,7 +26,16 @@ export async function addBlog(title: string, author: string, url: string) {
     return { error: 'Enter a valid URL starting with http:// or https://.' }
   }
 
-  await db.insert(blogs).values({ title, author, url, userId: user.id })
+  // Create both records atomically, even with the HTTP database driver.
+  await db.execute(sql`
+    WITH created AS (
+      INSERT INTO ${blogs} (title, author, url, user_id)
+      VALUES (${title}, ${author}, ${url}, ${user.id})
+      RETURNING id, user_id
+    )
+    INSERT INTO ${readingList} (user_id, blog_id)
+    SELECT user_id, id FROM created
+  `)
 }
 
 export async function getBlogById(id: number) {

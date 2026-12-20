@@ -1,5 +1,6 @@
 'use client'
 
+import { FormCard, FormError, SubmitButton } from '@/app/components/Form'
 import { registerUser } from '@/app/actions/users'
 import { useActionState, useState } from 'react'
 
@@ -12,9 +13,9 @@ export default function RegisterPage() {
   const [passwordConfirm, setPasswordConfirm] = useState('')
 
   return (
-    <main className='form-page'>
+    <main className='max-w-[50rem]'>
       <h1>Register</h1>
-      <form className='form-card' action={formAction} noValidate>
+      <FormCard action={formAction} noValidate>
         <div>
           <label>
             Username
@@ -53,11 +54,11 @@ export default function RegisterPage() {
             />
           </label>
         </div>
-        {state.error && <p className='form-error' role='alert'>{state.error}</p>}
-        <button type='submit' disabled={pending}>
+        <FormError message={state.error} />
+        <SubmitButton disabled={pending}>
           {pending ? 'Registering…' : 'Register'}
-        </button>
-      </form>
+        </SubmitButton>
+      </FormCard>
     </main>
   )
 }

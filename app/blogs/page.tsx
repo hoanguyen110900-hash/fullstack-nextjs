@@ -1,3 +1,5 @@
+import Card from '@/app/components/Card'
+import { SubmitButton } from '@/app/components/Form'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { getBlogs } from '../services/blogs'
@@ -9,7 +11,7 @@ type BlogSearchProps = {
 export default function BlogsPage({ searchParams }: BlogSearchProps) {
   return (
     <main>
-      <header className='page-heading'>
+      <header className='mb-6'>
         <h1>Blogs</h1>
       </header>
 
@@ -30,12 +32,12 @@ async function BlogList({ searchParams }: BlogSearchProps) {
 
   return (
     <>
-      <form className='search-form' action='/blogs' method='get'>
-        <label>
+      <form className='mb-6 flex flex-wrap items-end gap-3' action='/blogs' method='get'>
+        <label className='min-w-0 flex-[1_1_16rem]'>
           Search by title
           <input type='search' name='filter' defaultValue={term} />
         </label>
-        <button type='submit'>Search</button>
+        <SubmitButton>Search</SubmitButton>
       </form>
 
       {blogs.length === 0 && (
@@ -46,9 +48,9 @@ async function BlogList({ searchParams }: BlogSearchProps) {
         </p>
       )}
 
-      <div className='blog-grid'>
+      <div className='card-grid'>
         {blogs.map((blog) => (
-          <div key={blog.id} className='blog'>
+          <Card key={blog.id}>
             <h2>
               <Link href={`/blogs/${blog.id}`}>{blog.title}</Link>
             </h2>
@@ -60,8 +62,8 @@ async function BlogList({ searchParams }: BlogSearchProps) {
               </p>
             )}
 
-            <p className='blog-likes'>Likes: {blog.likes}</p>
-          </div>
+            <p className='pt-3 font-semibold text-ink'>Likes: {blog.likes}</p>
+          </Card>
         ))}
       </div>
     </>

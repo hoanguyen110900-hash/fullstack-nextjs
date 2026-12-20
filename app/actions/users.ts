@@ -1,9 +1,23 @@
 'use server'
 
+import { eq } from 'drizzle-orm'
+import { revalidatePath } from 'next/cache'
+import { getCurrentUser } from '../services/sessions'
 import { redirect } from 'next/navigation'
 import bcrypt from 'bcryptjs'
 import { db } from '../../db'
 import { users } from '../../db/schema'
+
+export async function generateToken() {
+  const user = await getCurrentUser()
+  if (!user) redirect('/login')
+
+  await db.update(users)
+    .set({ token: crypto.randomUUID() })
+    .where(eq(users.id, user.id))
+
+  revalidatePath('/me')
+}
 
 export const registerUser = async (
   _previous: { error: string },
