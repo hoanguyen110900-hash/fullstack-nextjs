@@ -41,9 +41,9 @@ async function BlogDetails({ params }: BlogDetailProps) {
   const saved = canSave && await isOnReadingList(user.id, blog.id)
 
   return (
-    <Card as='article'>
-      <h1>{blog.title}</h1>
-      <p>Author: {blog.author}</p>
+    <Card as='article' data-testid='blog-detail'>
+      <h1 data-testid='blog-title'>{blog.title}</h1>
+      <p data-testid='blog-author'>Author: {blog.author}</p>
       {blog.url && (
         <p>
           URL: <a href={blog.url}>{blog.url}</a>
@@ -59,7 +59,7 @@ async function BlogDetails({ params }: BlogDetailProps) {
           <Link href='/me'>View in my reading list</Link>
         ) : (
           <form action={addToReadingList.bind(null, blog.id)}>
-            <SubmitButton>Add to reading list</SubmitButton>
+            <SubmitButton data-testid='add-to-reading-list-button'>Add to reading list</SubmitButton>
           </form>
         )
       )}

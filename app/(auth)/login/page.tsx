@@ -1,12 +1,14 @@
 'use client'
 
 import { FormCard, FormError, SubmitButton } from '@/app/components/Form'
+import { useNotification } from '@/app/components/NotificationContext'
 import { signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 export default function LoginPage() {
   const router = useRouter()
+  const { showNotification } = useNotification()
   const [error, setError] = useState('')
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -22,6 +24,7 @@ export default function LoginPage() {
     if (result?.error) {
       setError('Invalid username or password')
     } else {
+      showNotification('Logged in')
       router.push('/')
       router.refresh()
     }
@@ -44,7 +47,7 @@ export default function LoginPage() {
             <input type='password' name='password' required />
           </label>
         </div>
-        <SubmitButton>Login</SubmitButton>
+        <SubmitButton data-testid='login-button'>Login</SubmitButton>
       </FormCard>
     </main>
   )

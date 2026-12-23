@@ -1,4 +1,4 @@
-import { redirect } from 'next/navigation'
+import Link from 'next/link'
 import { Suspense } from 'react'
 import BlogForm from './BlogForm'
 import { getCurrentUser } from '../../services/sessions'
@@ -16,7 +16,9 @@ const NewBlog = () => {
 
 async function AuthenticatedForm() {
   const user = await getCurrentUser()
-  if (!user) redirect('/login')
+  if (!user) {
+    return <p><Link href='/login'>Log in</Link> to create a blog.</p>
+  }
 
   return <BlogForm />
 }

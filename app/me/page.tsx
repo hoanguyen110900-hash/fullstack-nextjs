@@ -25,24 +25,34 @@ async function Profile() {
 
   return (
     <>
-      <h1>{user.name}</h1>
-      <p className='wrap-anywhere text-muted'>@{user.username}</p>
-      <FormCard action={generateToken}>
+      <header data-testid='user-profile'>
+        <h1 data-testid='user-name'>{user.name}</h1>
+        <p data-testid='user-username' className='wrap-anywhere text-muted'>@{user.username}</p>
+      </header>
+      <FormCard data-testid='api-token-section' action={generateToken}>
         <h2>Personal API token</h2>
         {user.token ? (
           <>
-            <code className='rounded-lg bg-paper p-3'>{user.token}</code>
+            <div data-testid='token-display' className='rounded-lg bg-paper p-3'>
+              <code data-testid='api-token'>{user.token}</code>
+            </div>
             <p>Keep this token private. Generating a new one replaces it immediately.</p>
           </>
         ) : (
-          <p>No token has been generated yet.</p>
+          <p data-testid='no-token-message'>No token has been generated yet.</p>
         )}
-        <SubmitButton>{user.token ? 'Generate new token' : 'Generate token'}</SubmitButton>
+        <SubmitButton data-testid='generate-token-button'>{user.token ? 'Generate new token' : 'Generate token'}</SubmitButton>
       </FormCard>
-      <section className='mt-8'>
+      <section data-testid='reading-list-section' className='mt-8'>
         <h2 className='mb-3'>My reading list</h2>
-        <ReadingSection title='Unread' entries={entries.filter(entry => !entry.read)} />
-        <ReadingSection title='Read' entries={entries.filter(entry => entry.read)} />
+        {entries.length === 0 ? (
+          <p data-testid='empty-reading-list'>Your reading list is empty. <Link href='/blogs'>Browse blogs</Link></p>
+        ) : (
+          <>
+            <ReadingSection title='Unread' entries={entries.filter(entry => !entry.read)} />
+            <ReadingSection title='Read' entries={entries.filter(entry => entry.read)} />
+          </>
+        )}
       </section>
     </>
   )
@@ -55,11 +65,11 @@ type ReadingSectionProps = {
 
 function ReadingSection({ title, entries }: ReadingSectionProps) {
   return (
-    <section className='mt-6'>
+    <section data-testid={`${title.toLowerCase()}-section`} className='mt-6'>
       <h3 className='mb-3 text-lg font-semibold'>{title} ({entries.length})</h3>
       {entries.length === 0 ? (
         title === 'Unread' ? (
-          <p>No unread blogs. <Link href='/blogs'>Browse blogs</Link></p>
+          <p data-testid='no-unread-blogs'>No unread blogs. <Link href='/blogs'>Browse blogs</Link></p>
         ) : (
           <p>You haven’t marked any blogs as read yet.</p>
         )
@@ -73,7 +83,7 @@ function ReadingSection({ title, entries }: ReadingSectionProps) {
               <p>{entry.author}</p>
               {!entry.read && (
                 <form action={markBlogAsRead.bind(null, entry.blogId)}>
-                  <SubmitButton>Mark as read</SubmitButton>
+                  <SubmitButton data-testid={`mark-read-${entry.blogId}`}>Mark as read</SubmitButton>
                 </form>
               )}
             </Card>

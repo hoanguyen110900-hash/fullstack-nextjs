@@ -7,8 +7,10 @@ import { useActionState, useState } from 'react'
 export default function RegisterPage() {
   const [state, formAction, pending] = useActionState(registerUser, {
     error: '',
+    field: '',
   })
   const [username, setUsername] = useState('')
+  const [name, setName] = useState('')
   const [password, setPassword] = useState('')
   const [passwordConfirm, setPasswordConfirm] = useState('')
 
@@ -28,6 +30,10 @@ export default function RegisterPage() {
             />
           </label>
         </div>
+        <label>
+          Name
+          <input name='name' value={name} onChange={event => setName(event.target.value)} />
+        </label>
         <div>
           <label>
             Password
@@ -54,8 +60,8 @@ export default function RegisterPage() {
             />
           </label>
         </div>
-        <FormError message={state.error} />
-        <SubmitButton disabled={pending}>
+        <FormError field={state.field} message={state.error} />
+        <SubmitButton data-testid='register-button' disabled={pending}>
           {pending ? 'Registering…' : 'Register'}
         </SubmitButton>
       </FormCard>

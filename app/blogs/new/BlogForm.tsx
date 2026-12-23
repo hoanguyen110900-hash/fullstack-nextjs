@@ -43,7 +43,7 @@ export default function BlogForm() {
           onChange={event => setUrl(event.target.value)} />
       </label>
       <FormError message={state.error} />
-      <SubmitButton disabled={pending || state.success}>
+      <SubmitButton data-testid='create-blog-button' disabled={pending || state.success}>
         {pending ? 'Creating…' : 'Create'}
       </SubmitButton>
     </FormCard>

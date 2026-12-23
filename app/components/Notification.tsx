@@ -9,6 +9,7 @@ export default function Notification() {
 
   return (
     <div
+      data-testid='notification'
       role={type === 'success' ? 'status' : 'alert'}
       className={`mb-2.5 rounded px-4 py-2.5 text-white ${type === 'success' ? 'bg-green-700' : 'bg-red-700'}`}
     >

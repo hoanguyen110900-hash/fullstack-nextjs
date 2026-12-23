@@ -35,9 +35,9 @@ async function BlogList({ searchParams }: BlogSearchProps) {
       <form className='mb-6 flex flex-wrap items-end gap-3' action='/blogs' method='get'>
         <label className='min-w-0 flex-[1_1_16rem]'>
           Search by title
-          <input type='search' name='filter' defaultValue={term} />
+          <input data-testid='filter-input' type='search' name='filter' defaultValue={term} />
         </label>
-        <SubmitButton>Search</SubmitButton>
+        <SubmitButton data-testid='search-button'>Search</SubmitButton>
       </form>
 
       {blogs.length === 0 && (
@@ -48,7 +48,7 @@ async function BlogList({ searchParams }: BlogSearchProps) {
         </p>
       )}
 
-      <div className='card-grid'>
+      <div data-testid='blogs-list' className='card-grid'>
         {blogs.map((blog) => (
           <Card key={blog.id}>
             <h2>
@@ -62,7 +62,7 @@ async function BlogList({ searchParams }: BlogSearchProps) {
               </p>
             )}
 
-            <p className='pt-3 font-semibold text-ink'>Likes: {blog.likes}</p>
+            <p className='pt-3 font-semibold text-ink'>{blog.likes} {blog.likes === 1 ? 'like' : 'likes'}</p>
           </Card>
         ))}
       </div>

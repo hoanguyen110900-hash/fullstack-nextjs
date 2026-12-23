@@ -18,7 +18,8 @@
     @apply mx-auto w-full max-w-[70rem] px-gutter py-[clamp(2rem,6vw,4.5rem)];
   }
 
-  h1, h2 {
+  h1,
+  h2 {
     @apply wrap-anywhere font-serif leading-[1.15];
   }
 
@@ -42,7 +43,8 @@
     @apply grid gap-1.5 font-semibold;
   }
 
-  input:not([type='hidden']), select {
+  input:not([type='hidden']),
+  select {
     @apply min-h-11 w-full rounded-lg border border-[#8b9b91] bg-surface px-3 py-2 text-ink;
   }
 }
@@ -58,5 +60,62 @@
 
   .card-grid {
     @apply grid grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))] gap-4;
+  }
+}
+
+@layer components {
+  .markdown h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 1.5rem 0 1rem;
+  }
+
+  .markdown h2 {
+    font-size: 1.875rem;
+    font-weight: bold;
+    margin: 2rem 0 0.75rem;
+  }
+
+  .markdown h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .markdown p {
+    margin: 1rem 0;
+    line-height: 1.7;
+  }
+
+  .markdown a:not(.button) {
+    color: #3b82f6;
+    text-decoration: underline;
+  }
+
+  .markdown a:not(.button):hover {
+    color: #2563eb;
+  }
+
+  .markdown ul {
+    margin: 1rem 0;
+    padding-left: 2rem;
+    line-height: 1.7;
+    list-style-type: disc;
+  }
+
+  .markdown ol {
+    margin: 1rem 0;
+    padding-left: 2rem;
+    line-height: 1.7;
+    list-style-type: decimal;
+  }
+
+  .markdown li {
+    margin: 0.5rem 0;
+  }
+
+  .markdown hr {
+    margin: 2rem 0;
+    opacity: 0.2;
   }
 }

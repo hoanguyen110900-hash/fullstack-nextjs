@@ -20,7 +20,7 @@ export async function generateToken() {
 }
 
 export const registerUser = async (
-  _previous: { error: string },
+  _previous: { error: string; field: string },
   formData: FormData,
 ) => {
   const rawUsername = formData.get('username')
@@ -29,13 +29,13 @@ export const registerUser = async (
   const passwordConfirm = formData.get('passwordConfirm')
 
   if (username.length < 4) {
-    return { error: 'Username must be at least 4 characters long.' }
+    return { field: 'username', error: 'Username must be at least 4 characters long.' }
   }
   if (typeof password !== 'string' || password.length < 4) {
-    return { error: 'Password must be at least 4 characters long.' }
+    return { field: 'password', error: 'Password must be at least 4 characters long.' }
   }
   if (passwordConfirm !== password) {
-    return { error: 'Passwords do not match.' }
+    return { field: 'passwordConfirm', error: 'Passwords do not match.' }
   }
 
   const rawName = formData.get('name')
@@ -47,7 +47,7 @@ export const registerUser = async (
     .returning({ id: users.id })
 
   if (!created) {
-    return { error: 'That username is already taken.' }
+    return { field: 'username', error: 'That username is already taken.' }
   }
 
   redirect('/login')
